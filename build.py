@@ -11,7 +11,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(ROOT, "data", "pieces.json"), encoding="utf-8"))
 SITE = D["site"].rstrip("/")
-V = "20261205"  # change à chaque publication pour forcer le rechargement du cache
+V = "20261205b"  # change à chaque publication pour forcer le rechargement du cache
 
 FONTS = ""  # polices hébergées dans /fonts (voir assets/app.css), aucune dépendance externe
 
@@ -95,13 +95,13 @@ def piece_page(p):
   </div>
   <div class="wrap gal">
     <div class="slides" id="slides">
-      <div class="slide{tall}"><img id="pImg" src="{root}img/{p['id']}.jpg" alt="{e(fr['nom'])}" fetchpriority="high"></div>
-      <div class="slide sk{tall}"><img id="sImg" src="{root}croquis/{p['id']}.jpg" alt="" loading="lazy"></div>
+      <div class="slide sk draw{tall}"><img id="sImg" src="{root}croquis/{p['id']}.jpg" alt="{e(fr['nom'])}" fetchpriority="high"></div>
+      <div class="slide{tall}"><img id="pImg" src="{root}img/{p['id']}.jpg" alt="" loading="lazy"></div>
     </div>
-    <div class="tabs"><button type="button" id="tPhoto" aria-pressed="true">Photo</button><button type="button" id="tCroquis" aria-pressed="false">Croquis</button></div>
+    <div class="tabs"><button type="button" id="tCroquis" aria-pressed="true">Croquis</button><button type="button" id="tPhoto" aria-pressed="false">Photo</button></div>
   </div>
   <div class="wrap">
-    <div class="story"><p id="histoire">{e(fr['histoire'])}</p><div class="sig" id="sig">L’équipe La Mano</div></div>
+    <div class="story reveal"><p id="histoire">{e(fr['histoire'])}</p><div class="sig" id="sig">L’équipe La Mano</div></div>
     <div class="cta">
       <a class="btn main" id="bPrix" href="#" target="_blank" rel="noopener"></a>
       <a class="btn alt" id="bMesure" href="#" target="_blank" rel="noopener"></a>

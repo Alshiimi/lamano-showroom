@@ -106,3 +106,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .intro{padding-block:6px 22px}
 .intro h1{font-size:clamp(26px,7vw,38px);line-height:1.1;text-transform:uppercase;margin:6px 0 10px}
 .intro p{margin:0;color:var(--soft)}
+
+/* Croquis qui se dessine à l'ouverture, puis la phrase de la pièce apparaît */
+.slide.draw img{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);
+  -webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:lmDraw 3.4s cubic-bezier(.45,.05,.35,1) .4s forwards}
+@keyframes lmDraw{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.story.reveal{opacity:0;transform:translateY(12px);animation:lmIn .9s ease 3.3s forwards}
+@keyframes lmIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.draw img{-webkit-mask:none;mask:none;animation:none}.story.reveal{opacity:1;transform:none;animation:none}}

@@ -108,7 +108,7 @@
     $('kick').textContent = t.expose(l);
     $('num').textContent = 'N°' + P.id;
     $('nom').textContent = d.nom;
-    $('pImg').alt = d.nom; $('sImg').alt = d.nom + ' · ' + t.croquis;
+    $('sImg').alt = d.nom + ' · ' + t.croquis; $('pImg').alt = d.nom;
     $('tPhoto').textContent = t.photo; $('tCroquis').textContent = t.croquis;
     $('histoire').textContent = d.histoire; $('sig').textContent = t.sig;
     $('bPrix').innerHTML = ICON.wa + '<span>' + esc(t.prix) + '</span>';
@@ -149,11 +149,11 @@
     // Galerie : boutons Photo / Croquis synchronisés avec le défilement
     var sl = $('slides'), tp = $('tPhoto'), tc = $('tCroquis');
     var go = function (i) { sl.scrollTo({ left: i * sl.clientWidth, behavior: 'smooth' }); };
-    tp.addEventListener('click', function () { go(0); });
-    tc.addEventListener('click', function () { go(1); });
+    tc.addEventListener('click', function () { go(0); });
+    tp.addEventListener('click', function () { go(1); });
     sl.addEventListener('scroll', function () {
       var i = Math.round(sl.scrollLeft / Math.max(1, sl.clientWidth));
-      tp.setAttribute('aria-pressed', i === 0); tc.setAttribute('aria-pressed', i === 1);
+      tc.setAttribute('aria-pressed', i === 0); tp.setAttribute('aria-pressed', i === 1);
     }, { passive: true });
     $('share').addEventListener('click', function () {
       var url = location.origin + location.pathname, txt = T[lang].msgPartage(P[lang].nom);
