@@ -1,0 +1,46 @@
+{
+  "maj": "2026-12-10T17:30:00+01:00",
+  "devise": "USD",
+  "pieces": {
+    "01": {
+      "statut": "vente",
+      "prix": 1400
+    },
+    "02": {
+      "statut": "vente",
+      "prix": 1700
+    },
+    "03": {
+      "statut": "vente",
+      "prix": 1100
+    },
+    "04": {
+      "statut": "vente",
+      "prix": 1150,
+      "precision": {
+        "fr": "la paire",
+        "en": "the pair"
+      }
+    },
+    "05": {
+      "statut": "vente",
+      "prix": 2200
+    },
+    "06": {
+      "statut": "vente",
+      "prix": 2500,
+      "precision": {
+        "fr": "sans chaises",
+        "en": "without chairs"
+      }
+    },
+    "07": {
+      "statut": "vente",
+      "prix": 350
+    },
+    "08": {
+      "statut": "vente",
+      "prix": 550
+    }
+  }
+}

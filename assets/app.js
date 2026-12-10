@@ -1,4 +1,6 @@
-/* La Mano · pages showroom. Données : assets/data.js (généré depuis data/pieces.json par build.py). */
+/* La Mano · pages showroom. Données : assets/data.js (généré depuis data/pieces.json par build.py).
+   Prix : data/prix.json, écrit par le bouton « Publier les prix » de l'app Direction (Atelier > Showroom). S'il ne
+   charge pas, la page reste comme avant (bouton « Demander le prix »). */
 (function () {
   'use strict';
   var D = window.LM;
@@ -23,7 +25,10 @@
       msgPrix: function (n, r, l) { return 'Bonjour La Mano, j’ai vu « ' + n + ' » (' + r + ') chez ' + l + '. Pouvez-vous m’envoyer le prix ?'; },
       msgMesure: function (n, r, l) { return 'Bonjour La Mano, j’ai vu « ' + n + ' » (' + r + ') chez ' + l + '. J’aimerais une version à mes mesures. Mes dimensions : '; },
       msgGen: 'Bonjour La Mano, j’ai découvert vos pièces chez ',
-      msgPartage: function (n) { return 'Regarde cette pièce La Mano : ' + n; }
+      msgPartage: function (n) { return 'Regarde cette pièce La Mano : ' + n; },
+      veux: 'Je veux cette pièce', reservee: 'Réservée', vendue: 'Vendue', vendueP: 'Vendue · une version sur mesure est possible',
+      montant: function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + '\u00a0$'; },
+      msgAchat: function (n, r, l, px) { return 'Bonjour La Mano, j’ai vu « ' + n + ' » (' + r + ') chez ' + l + ', à ' + px + '. Je suis intéressé(e) : comment faire pour l’acheter ?'; }
     },
     en: {
       expose: function (l) { return 'On display at ' + l; },
@@ -45,7 +50,10 @@
       msgPrix: function (n, r, l) { return 'Hello La Mano, I saw the "' + n + '" (' + r + ') at ' + l + '. Could you send me the price?'; },
       msgMesure: function (n, r, l) { return 'Hello La Mano, I saw the "' + n + '" (' + r + ') at ' + l + '. I would like a version in my size. My measurements: '; },
       msgGen: 'Hello La Mano, I discovered your pieces at ',
-      msgPartage: function (n) { return 'Have a look at this La Mano piece: ' + n; }
+      msgPartage: function (n) { return 'Have a look at this La Mano piece: ' + n; },
+      veux: 'I want this piece', reservee: 'Reserved', vendue: 'Sold', vendueP: 'Sold · a made-to-measure version is possible',
+      montant: function (n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); },
+      msgAchat: function (n, r, l, px) { return 'Hello La Mano, I saw the "' + n + '" (' + r + ') at ' + l + ', priced at ' + px + '. I am interested: how can I buy it?'; }
     }
   };
 
@@ -71,6 +79,14 @@
   var P = null;
   D.pieces.forEach(function (p) { if (p.id === pid) P = p; });
 
+  // Prix publiés (data/prix.json) : { pieces: { "01": { prix, statut: vente|reservee|vendue, precision: { fr, en } } } }
+  var PRIX = {};
+  function px(p) { return PRIX[p.id] || null; }
+  function prixTexte(t, x) { return x && x.prix ? t.montant(x.prix) : ''; }
+  fetch(base + 'data/prix.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.pieces) { PRIX = j.pieces; render(); } }, function () { });
+
   function lieuNom(p) { var l = D.lieux[(p || D.pieces[0]).lieu]; return l ? l.nom : ''; }
 
   function video(t) {
@@ -88,7 +104,8 @@
     var h = '';
     D.pieces.forEach(function (p) {
       if (P && p.id === P.id) return;
-      h += '<a class="oc" href="' + base + p.id + '/"><div class="im"><img loading="lazy" src="' + base + 'img/' + p.id + '.jpg" alt=""></div><b>N°' + p.id + '</b><span>' + esc(p[lang].nom) + '</span></a>';
+      var x = px(p), em = !x ? '' : x.statut === 'vendue' ? '<em class="vendue">' + esc(t.vendue) + '</em>' : x.prix ? '<em>' + esc(prixTexte(t, x)) + '</em>' : '';
+      h += '<a class="oc" href="' + base + p.id + '/"><div class="im"><img loading="lazy" src="' + base + 'img/' + p.id + '.jpg" alt=""></div><b>N°' + p.id + '</b><span>' + esc(p[lang].nom) + '</span>' + em + '</a>';
     });
     return h;
   }
@@ -97,7 +114,8 @@
     var l = lieuNom(P);
     $('cT').textContent = t.contactT; $('cP').textContent = t.contactP;
     $('cWa').innerHTML = ICON.wa + '<span>' + esc(t.wa) + '</span>';
-    $('cWa').href = P ? wa(t.msgPrix(P[lang].nom, 'N°' + P.id, l)) : wa(t.msgGen + l + '. ');
+    var x = P ? px(P) : null, achat = x && x.prix && x.statut !== 'vendue';
+    $('cWa').href = P ? wa(achat ? t.msgAchat(P[lang].nom, 'N°' + P.id, l, prixTexte(t, x)) : t.msgPrix(P[lang].nom, 'N°' + P.id, l)) : wa(t.msgGen + l + '. ');
     $('cTel').innerHTML = ICON.tel + '<span>' + esc(t.appel) + '</span>';
     $('cTel').href = 'tel:+' + D.contact.whatsapp;
     $('cNum').innerHTML = esc(t.num) + ' <b>' + esc(D.contact.affichage) + '</b>';
@@ -111,8 +129,24 @@
     $('sImg').alt = d.nom + ' · ' + t.croquis; $('pImg').alt = d.nom;
     $('tPhoto').textContent = t.photo; $('tCroquis').textContent = t.croquis;
     $('histoire').textContent = d.histoire; $('sig').textContent = t.sig;
-    $('bPrix').innerHTML = ICON.wa + '<span>' + esc(t.prix) + '</span>';
-    $('bPrix').href = wa(t.msgPrix(d.nom, 'N°' + P.id, l));
+    var x = px(P), vendue = x && x.statut === 'vendue', achat = x && x.prix && !vendue;
+    var zp = $('prix');
+    if (zp) {
+      zp.className = 'prix' + (vendue ? ' vendue' : '');
+      if (vendue) { zp.textContent = t.vendueP; zp.hidden = false; }
+      else if (achat) {
+        var pr = x.precision && (x.precision[lang] || x.precision.fr);
+        zp.innerHTML = esc(prixTexte(t, x)) + (pr ? '<small>' + esc(pr) + '</small>' : '') + (x.statut === 'reservee' ? '<span class="etat">' + esc(t.reservee) + '</span>' : '');
+        zp.hidden = false;
+      } else zp.hidden = true;
+    }
+    var zs = $('salon');
+    if (zs) {
+      if (P.avec && P.avec[lang]) { zs.innerHTML = '<a href="' + base + P.avec.id + '/">' + esc(P.avec[lang]) + ' →</a>'; zs.hidden = false; } else zs.hidden = true;
+    }
+    $('bPrix').hidden = !!vendue;
+    $('bPrix').innerHTML = ICON.wa + '<span>' + esc(achat ? t.veux : t.prix) + '</span>';
+    $('bPrix').href = wa(achat ? t.msgAchat(d.nom, 'N°' + P.id, l, prixTexte(t, x)) : t.msgPrix(d.nom, 'N°' + P.id, l));
     $('bMesure').innerHTML = ICON.ruler + '<span>' + esc(t.mesure) + '</span>';
     $('bMesure').href = wa(t.msgMesure(d.nom, 'N°' + P.id, l));
     $('specsT').textContent = t.specs;

@@ -114,3 +114,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .story.reveal{opacity:0;transform:translateY(12px);animation:lmIn .9s ease 3.3s forwards}
 @keyframes lmIn{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.slide.draw img{-webkit-mask:none;mask:none;animation:none}.story.reveal{opacity:1;transform:none;animation:none}}
+
+/* Prix (data/prix.json, publié depuis l'app Direction) */
+.head .prix{font:800 24px/1.2 Montserrat,sans-serif;margin:12px 0 0;letter-spacing:-.01em}
+.head .prix small{font:400 15px Inter,sans-serif;color:var(--soft);margin-left:6px;letter-spacing:0}
+.head .prix .etat{display:inline-block;vertical-align:3px;margin-left:8px;font:700 11px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:5px 9px}
+.head .prix.vendue{font-size:18px;color:var(--soft)}
+.lien-salon{margin:8px 0 0;font-size:15px}
+.lien-salon a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--gold)}
+.oc em{display:block;font:700 13px Montserrat,sans-serif;font-style:normal;color:var(--ink);margin-top:3px}
+.oc em.vendue{color:var(--soft);font-weight:600}

@@ -11,7 +11,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(ROOT, "data", "pieces.json"), encoding="utf-8"))
 SITE = D["site"].rstrip("/")
-V = "20261210c"  # change à chaque publication pour forcer le rechargement du cache
+V = "20261210d"  # change à chaque publication pour forcer le rechargement du cache
 
 FONTS = ""  # polices hébergées dans /fonts (voir assets/app.css), aucune dépendance externe
 
@@ -93,6 +93,8 @@ def piece_page(p):
     <p class="kick" id="kick">Exposé chez {e(lieu)}</p>
     <p class="num" id="num" style="margin-top:12px">N°{p['id']}</p>
     <h1 id="nom">{e(fr['nom'])}</h1>
+    <p class="prix" id="prix" hidden></p>
+    <p class="lien-salon" id="salon" hidden></p>
   </div>
   <div class="wrap gal">
     <div class="slides" id="slides">

@@ -28,6 +28,7 @@
     },
     {
       "id": "02", "ref": "SHW-02", "lieu": "dines", "matiere": "bois",
+      "avec": { "id": "03", "fr": "Forme un salon avec le fauteuil lounge N°03", "en": "Makes a living-room set with the lounge armchair N°03" },
       "fr": {
         "nom": "Canapé 3 places",
         "histoire": "Mon cadre est resté visible : on ne cache pas un bois pareil sous du tissu. Nos garnisseurs ont monté mes coussins à la main. Il y a de la place pour trois, et pour les conversations qui finissent tard.",
