@@ -91,13 +91,13 @@
       "fr": {
         "nom": "Table à manger bord naturel",
         "histoire": "J’ai gardé le bord de l’arbre et 8 cm de bois massif. Je suis faite pour les dimanches qui durent, les plats qu’on se passe, les devoirs au bout de la table. Avec les années, mon bois foncera doucement, au rythme de la maison.",
-        "specs": [["Dimensions", "200 × 100 × 75 cm"], ["Plateau", "Afromosia massif, 8 cm d’épaisseur, bord naturel"], ["Piètement", "Acier noir mat, assorti à la table basse"]],
+        "specs": [["Dimensions", "200 × 80 × 75 cm"], ["Plateau", "Afromosia massif, 8 cm d’épaisseur, bord naturel"], ["Piètement", "Acier noir mat, assorti à la table basse"]],
         "unique": "Pièce unique : le bord et le veinage changent d’un plateau à l’autre."
       },
       "en": {
         "nom": "Live-edge dining table",
         "histoire": "I kept the tree’s edge and 8 cm of solid wood. I’m made for long Sundays, dishes passed from hand to hand, homework at the far end. Over the years my wood will slowly darken, at the pace of the home.",
-        "specs": [["Dimensions", "200 × 100 × 75 cm"], ["Top", "Solid afromosia, 8 cm thick, natural edge"], ["Base", "Matt black steel, matching the coffee table"]],
+        "specs": [["Dimensions", "200 × 80 × 75 cm"], ["Top", "Solid afromosia, 8 cm thick, natural edge"], ["Base", "Matt black steel, matching the coffee table"]],
         "unique": "One of a kind: the edge and grain differ from one top to the next."
       }
     },

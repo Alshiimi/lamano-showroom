@@ -285,7 +285,7 @@ window.LM = {
     "specs": [
      [
       "Dimensions",
-      "200 × 100 × 75 cm"
+      "200 × 80 × 75 cm"
      ],
      [
       "Plateau",
@@ -304,7 +304,7 @@ window.LM = {
     "specs": [
      [
       "Dimensions",
-      "200 × 100 × 75 cm"
+      "200 × 80 × 75 cm"
      ],
      [
       "Top",
