@@ -156,7 +156,7 @@
       tc.setAttribute('aria-pressed', i === 0); tp.setAttribute('aria-pressed', i === 1);
     }, { passive: true });
     $('share').addEventListener('click', function () {
-      var url = location.origin + location.pathname, txt = T[lang].msgPartage(P[lang].nom);
+      var url = location.origin + location.pathname + '?q=s', txt = T[lang].msgPartage(P[lang].nom);
       if (navigator.share) { navigator.share({ title: 'La Mano', text: txt, url: url }).catch(function () { }); }
       else { window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url), '_blank', 'noopener'); }
     });

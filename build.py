@@ -11,7 +11,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(ROOT, "data", "pieces.json"), encoding="utf-8"))
 SITE = D["site"].rstrip("/")
-V = "20261205b"  # change à chaque publication pour forcer le rechargement du cache
+V = "20261210"  # change à chaque publication pour forcer le rechargement du cache
 
 FONTS = ""  # polices hébergées dans /fonts (voir assets/app.css), aucune dépendance externe
 
@@ -69,6 +69,7 @@ CONTACT = """<section class="contact" id="contact">
 def foot(root):
     return f"""<script src="{root}assets/data.js?v={V}"></script>
 <script src="{root}assets/app.js?v={V}"></script>
+<script src="{root}assets/stats.js?v={V}"></script>
 </body>
 </html>
 """
