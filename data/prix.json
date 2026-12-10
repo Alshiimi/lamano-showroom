@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-10T17:30:00+01:00",
+  "maj": "2026-12-10T22:44:00+01:00",
   "devise": "USD",
   "pieces": {
     "01": {
@@ -24,11 +24,11 @@
     },
     "05": {
       "statut": "vente",
-      "prix": 2200
+      "prix": 2400
     },
     "06": {
       "statut": "vente",
-      "prix": 2500,
+      "prix": 2100,
       "precision": {
         "fr": "sans chaises",
         "en": "without chairs"
