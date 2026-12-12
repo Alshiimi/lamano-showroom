@@ -19,6 +19,7 @@
       contactT: 'Un prix, une question, une autre taille ?',
       contactP: 'Écrivez-nous sur WhatsApp. Nous adaptons nos créations à vos mesures et à votre intérieur.',
       wa: 'Écrire sur WhatsApp', appel: 'Appeler', num: 'Numéro :',
+      visiteT: function (l) { return 'Venir la voir chez ' + l; }, visiteTc: function (l) { return 'Venir voir les pièces chez ' + l; }, itin: 'Itinéraire',
       partager: 'Envoyer cette pièce à un proche',
       collK: 'Exposé chez', collP: 'Huit pièces faites à la main dans nos ateliers au Congo. Touchez une pièce pour découvrir son histoire.',
       voir: 'Voir toutes les pièces',
@@ -44,6 +45,7 @@
       contactT: 'A price, a question, another size?',
       contactP: 'Message us on WhatsApp. We tailor our creations to your measurements and your home.',
       wa: 'Message on WhatsApp', appel: 'Call', num: 'Number:',
+      visiteT: function (l) { return 'Come and see it at ' + l; }, visiteTc: function (l) { return 'Come and see the pieces at ' + l; }, itin: 'Directions',
       partager: 'Send this piece to someone',
       collK: 'On display at', collP: 'Eight pieces handmade in our workshops in Congo. Tap a piece to read its story.',
       voir: 'See all the pieces',
@@ -119,6 +121,15 @@
     $('cTel').innerHTML = ICON.tel + '<span>' + esc(t.appel) + '</span>';
     $('cTel').href = 'tel:+' + D.contact.whatsapp;
     $('cNum').innerHTML = esc(t.num) + ' <b>' + esc(D.contact.affichage) + '</b>';
+    // Où voir les pièces : adresse du lieu d'exposition et lien Google Maps
+    var li = D.lieux[(P || D.pieces[0]).lieu], v = $('visite');
+    if (v && li && li.adresse) {
+      v.hidden = false;
+      $('vT').textContent = P ? t.visiteT(li.nom) : t.visiteTc(li.nom);
+      $('vAdr').textContent = li.adresse + ' · ' + li.commune + ', ' + li.ville;
+      $('vMap').href = li.maps;
+      $('vMap').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>' + esc(t.itin) + '</span>';
+    }
   }
 
   function renderPiece() {

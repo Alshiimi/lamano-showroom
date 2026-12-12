@@ -16,9 +16,9 @@
   s.async = true; s.src = 'https://gc.zgo.at/count.js';
   s.setAttribute('data-goatcounter', 'https://lamano.goatcounter.com/count');
   s.onload = view; document.head.appendChild(s);
-  var EV = { bPrix: 'prix', bMesure: 'mesure', cWa: 'prix', cTel: 'appel', share: 'partage' };
+  var EV = { bPrix: 'prix', bMesure: 'mesure', cWa: 'prix', cTel: 'appel', share: 'partage', adr: 'itineraire', vMap: 'itineraire' };
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('#bPrix,#bMesure,#cWa,#cTel,#share');
+    var a = e.target.closest && e.target.closest('#bPrix,#bMesure,#cWa,#cTel,#share,#adr,#vMap');
     if (!a) return;
     var name = piece === 'lieu' && a.id === 'cWa' ? 'whatsapp-lieu' : EV[a.id] + '-' + piece;
     send({ path: name, title: name, event: true });

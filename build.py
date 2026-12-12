@@ -11,7 +11,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(ROOT, "data", "pieces.json"), encoding="utf-8"))
 SITE = D["site"].rstrip("/")
-V = "20261210d"  # change à chaque publication pour forcer le rechargement du cache
+V = "20261212a"  # change à chaque publication pour forcer le rechargement du cache
 
 FONTS = ""  # polices hébergées dans /fonts (voir assets/app.css), aucune dépendance externe
 
@@ -61,6 +61,11 @@ CONTACT = """<section class="contact" id="contact">
       <a class="btn alt" id="cTel" href="#"></a>
     </div>
     <p class="tel" id="cNum"></p>
+    <div class="visite" id="visite" hidden>
+      <h3 id="vT"></h3>
+      <p id="vAdr"></p>
+      <a class="btn alt" id="vMap" href="#" target="_blank" rel="noopener"></a>
+    </div>
   </div>
 </section>
 <footer><div class="wrap"><span>© La Mano · Menuiserie fine et ébénisterie design</span><a href="https://lamano.africa">lamano.africa</a></div></footer>"""
@@ -73,6 +78,16 @@ def foot(root):
 </body>
 </html>
 """
+
+
+def adresse_html(lieu_id):
+    l = D["lieux"][lieu_id]
+    if not l.get("adresse"):
+        return ""
+    txt = html.escape(l["adresse"] + " · " + l.get("commune", "") + ", " + l.get("ville", ""))
+    return (f'<a class="adr" id="adr" href="{html.escape(l["maps"])}" target="_blank" rel="noopener">'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>'
+            f'<span id="adrTxt">{txt}</span></a>')
 
 
 def piece_page(p):
@@ -91,6 +106,7 @@ def piece_page(p):
 <main>
   <div class="wrap head">
     <p class="kick" id="kick">Exposé chez {e(lieu)}</p>
+    {adresse_html(p["lieu"])}
     <p class="num" id="num" style="margin-top:12px">N°{p['id']}</p>
     <h1 id="nom">{e(fr['nom'])}</h1>
     <p class="prix" id="prix" hidden></p>
@@ -153,6 +169,7 @@ def collection_page():
   <div class="wrap intro">
     <p class="kick" id="kick">Exposé chez</p>
     <h1 id="nom">{html.escape(lieu)}</h1>
+    {adresse_html("dines")}
     <p id="intro"></p>
   </div>
   <div class="wrap"><div class="grid" id="grid"></div></div>
