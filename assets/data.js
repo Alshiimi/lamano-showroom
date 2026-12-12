@@ -7,11 +7,11 @@ window.LM = {
  "video": {
   "_note": "Vidéo « d'où vient le bois ». Mettre l'identifiant YouTube (yt) quand il existe, sinon le chemin d'un mp4 léger (mp4). Si les deux sont vides, le bloc vidéo n'apparaît pas.",
   "fr": {
-   "yt": "snjJBeEYGok",
+   "yt": "UPMmjjnykio",
    "mp4": ""
   },
   "en": {
-   "yt": "7eaDGmdNEMU",
+   "yt": "WkRDXOXR-DU",
    "mp4": ""
   }
  },
