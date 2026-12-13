@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-10T22:44:00+01:00",
+  "maj": "2026-12-13T09:12:37+01:00",
   "devise": "USD",
   "pieces": {
     "01": {
@@ -17,6 +17,7 @@
     "04": {
       "statut": "vente",
       "prix": 1150,
+      "prixUnite": 575,
       "precision": {
         "fr": "la paire",
         "en": "the pair"
