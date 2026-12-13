@@ -11,7 +11,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(ROOT, "data", "pieces.json"), encoding="utf-8"))
 SITE = D["site"].rstrip("/")
-V = "20261212a"  # change à chaque publication pour forcer le rechargement du cache
+V = "20261213a"  # change à chaque publication pour forcer le rechargement du cache
 
 FONTS = ""  # polices hébergées dans /fonts (voir assets/app.css), aucune dépendance externe
 
@@ -85,9 +85,12 @@ def adresse_html(lieu_id):
     if not l.get("adresse"):
         return ""
     txt = html.escape(l["adresse"] + " · " + l.get("commune", "") + ", " + l.get("ville", ""))
-    return (f'<a class="adr" id="adr" href="{html.escape(l["maps"])}" target="_blank" rel="noopener">'
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>'
-            f'<span id="adrTxt">{txt}</span></a>')
+    pin = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>')
+    if l.get("maps"):
+        return (f'<a class="adr" id="adr" href="{html.escape(l["maps"])}" target="_blank" rel="noopener">'
+                f'{pin}<span id="adrTxt">{txt}</span></a>')
+    # Pas encore de point exact sur Maps (13/12/2026) : adresse en texte ; la localisation se demande par WhatsApp (bloc contact)
+    return f'<p class="adr" id="adr">{pin}<span id="adrTxt">{txt}</span></p>'
 
 
 def piece_page(p):

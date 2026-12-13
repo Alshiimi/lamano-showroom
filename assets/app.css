@@ -130,3 +130,5 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .contact .visite{margin-top:26px;padding-top:22px;border-top:1px solid #3a342e}
 .contact .visite h3{color:#f3eee6;font-size:18px;margin:0 0 6px}
 .contact .visite p{margin:0 0 14px}
+.head .prix .lot{display:block;font:500 16px/1.4 Inter,sans-serif;color:var(--soft);margin-top:4px;letter-spacing:0}
+p.adr{border-bottom:0}

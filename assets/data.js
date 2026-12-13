@@ -21,7 +21,7 @@ window.LM = {
    "ville": "Kinshasa",
    "adresse": "164 av. Pumbu, Immeuble Skyview 2",
    "commune": "Gombe",
-   "maps": "https://www.google.com/maps/search/?api=1&query=Immeuble+Skyview+2%2C+164+avenue+Pumbu%2C+Gombe%2C+Kinshasa"
+   "maps": ""
   }
  },
  "pieces": [

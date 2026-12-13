@@ -20,6 +20,8 @@
       contactP: 'Écrivez-nous sur WhatsApp. Nous adaptons nos créations à vos mesures et à votre intérieur.',
       wa: 'Écrire sur WhatsApp', appel: 'Appeler', num: 'Numéro :',
       visiteT: function (l) { return 'Venir la voir chez ' + l; }, visiteTc: function (l) { return 'Venir voir les pièces chez ' + l; }, itin: 'Itinéraire',
+      locWa: 'Recevoir la localisation sur WhatsApp', msgLoc: function (l, adr) { return 'Bonjour La Mano, pouvez-vous m’envoyer la localisation du showroom ' + l + ' (' + adr + ') ?'; },
+      unite: 'l’unité', ou: 'ou',
       partager: 'Envoyer cette pièce à un proche',
       collK: 'Exposé chez', collP: 'Huit pièces faites à la main dans nos ateliers au Congo. Touchez une pièce pour découvrir son histoire.',
       voir: 'Voir toutes les pièces',
@@ -46,6 +48,8 @@
       contactP: 'Message us on WhatsApp. We tailor our creations to your measurements and your home.',
       wa: 'Message on WhatsApp', appel: 'Call', num: 'Number:',
       visiteT: function (l) { return 'Come and see it at ' + l; }, visiteTc: function (l) { return 'Come and see the pieces at ' + l; }, itin: 'Directions',
+      locWa: 'Get the location on WhatsApp', msgLoc: function (l, adr) { return 'Hello La Mano, could you send me the location of the ' + l + ' showroom (' + adr + ')?'; },
+      unite: 'each', ou: 'or',
       partager: 'Send this piece to someone',
       collK: 'On display at', collP: 'Eight pieces handmade in our workshops in Congo. Tap a piece to read its story.',
       voir: 'See all the pieces',
@@ -85,6 +89,13 @@
   var PRIX = {};
   function px(p) { return PRIX[p.id] || null; }
   function prixTexte(t, x) { return x && x.prix ? t.montant(x.prix) : ''; }
+  // Prix à l'unité en premier quand la pièce se vend aussi seule (fauteuils de lecture : 575 $ l'unité, 1 150 $ la paire)
+  function prixCourt(t, x) { return x && x.prixUnite ? t.montant(x.prixUnite) + ' ' + t.unite : prixTexte(t, x); }
+  function prixMsg(t, x) {
+    if (!x || !x.prixUnite) return prixTexte(t, x);
+    var pr = x.precision && (x.precision[lang] || x.precision.fr);
+    return t.montant(x.prixUnite) + ' ' + t.unite + ' ' + t.ou + ' ' + t.montant(x.prix) + (pr ? ' ' + pr : '');
+  }
   fetch(base + 'data/prix.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { if (j && j.pieces) { PRIX = j.pieces; render(); } }, function () { });
@@ -106,7 +117,7 @@
     var h = '';
     D.pieces.forEach(function (p) {
       if (P && p.id === P.id) return;
-      var x = px(p), em = !x ? '' : x.statut === 'vendue' ? '<em class="vendue">' + esc(t.vendue) + '</em>' : x.prix ? '<em>' + esc(prixTexte(t, x)) + '</em>' : '';
+      var x = px(p), em = !x ? '' : x.statut === 'vendue' ? '<em class="vendue">' + esc(t.vendue) + '</em>' : x.prix ? '<em>' + esc(prixCourt(t, x)) + '</em>' : '';
       h += '<a class="oc" href="' + base + p.id + '/"><div class="im"><img loading="lazy" src="' + base + 'img/' + p.id + '.jpg" alt=""></div><b>N°' + p.id + '</b><span>' + esc(p[lang].nom) + '</span>' + em + '</a>';
     });
     return h;
@@ -117,7 +128,7 @@
     $('cT').textContent = t.contactT; $('cP').textContent = t.contactP;
     $('cWa').innerHTML = ICON.wa + '<span>' + esc(t.wa) + '</span>';
     var x = P ? px(P) : null, achat = x && x.prix && x.statut !== 'vendue';
-    $('cWa').href = P ? wa(achat ? t.msgAchat(P[lang].nom, 'N°' + P.id, l, prixTexte(t, x)) : t.msgPrix(P[lang].nom, 'N°' + P.id, l)) : wa(t.msgGen + l + '. ');
+    $('cWa').href = P ? wa(achat ? t.msgAchat(P[lang].nom, 'N°' + P.id, l, prixMsg(t, x)) : t.msgPrix(P[lang].nom, 'N°' + P.id, l)) : wa(t.msgGen + l + '. ');
     $('cTel').innerHTML = ICON.tel + '<span>' + esc(t.appel) + '</span>';
     $('cTel').href = 'tel:+' + D.contact.whatsapp;
     $('cNum').innerHTML = esc(t.num) + ' <b>' + esc(D.contact.affichage) + '</b>';
@@ -127,8 +138,13 @@
       v.hidden = false;
       $('vT').textContent = P ? t.visiteT(li.nom) : t.visiteTc(li.nom);
       $('vAdr').textContent = li.adresse + ' · ' + li.commune + ', ' + li.ville;
+      if (!li.maps) {
+        $('vMap').href = wa(t.msgLoc(li.nom, li.adresse + ', ' + li.commune + ', ' + li.ville));
+        $('vMap').innerHTML = ICON.wa + '<span>' + esc(t.locWa) + '</span>';
+      } else {
       $('vMap').href = li.maps;
       $('vMap').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>' + esc(t.itin) + '</span>';
+      }
     }
   }
 
@@ -147,7 +163,10 @@
       if (vendue) { zp.textContent = t.vendueP; zp.hidden = false; }
       else if (achat) {
         var pr = x.precision && (x.precision[lang] || x.precision.fr);
-        zp.innerHTML = esc(prixTexte(t, x)) + (pr ? '<small>' + esc(pr) + '</small>' : '') + (x.statut === 'reservee' ? '<span class="etat">' + esc(t.reservee) + '</span>' : '');
+        var etat = x.statut === 'reservee' ? '<span class="etat">' + esc(t.reservee) + '</span>' : '';
+        zp.innerHTML = x.prixUnite
+          ? esc(t.montant(x.prixUnite)) + '<small>' + esc(t.unite) + '</small>' + etat + '<span class="lot">' + esc(t.ou + ' ' + prixTexte(t, x) + (pr ? ' ' + pr : '')) + '</span>'
+          : esc(prixTexte(t, x)) + (pr ? '<small>' + esc(pr) + '</small>' : '') + etat;
         zp.hidden = false;
       } else zp.hidden = true;
     }
@@ -157,7 +176,7 @@
     }
     $('bPrix').hidden = !!vendue;
     $('bPrix').innerHTML = ICON.wa + '<span>' + esc(achat ? t.veux : t.prix) + '</span>';
-    $('bPrix').href = wa(achat ? t.msgAchat(d.nom, 'N°' + P.id, l, prixTexte(t, x)) : t.msgPrix(d.nom, 'N°' + P.id, l));
+    $('bPrix').href = wa(achat ? t.msgAchat(d.nom, 'N°' + P.id, l, prixMsg(t, x)) : t.msgPrix(d.nom, 'N°' + P.id, l));
     $('bMesure').innerHTML = ICON.ruler + '<span>' + esc(t.mesure) + '</span>';
     $('bMesure').href = wa(t.msgMesure(d.nom, 'N°' + P.id, l));
     $('specsT').textContent = t.specs;
